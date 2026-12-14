@@ -30,11 +30,13 @@
       background-color: rgba(120, 30, 45, 0.85);
     }
 
+    /* ÉP NỀN ĐỎ NHUNG CHO Ô (TD) – GHI ĐÈ BOOTSTRAP */
     .custom-table td {
       background-color: rgba(60, 10, 20, 0.85) !important;
       color: #d4af37 !important;
     }
 
+    /* THU HẸP MẠNH KHOẢNG CÁCH THỜI GIAN & NỘI DUNG */
     #datetime {
       margin-top: 2px !important;
       margin-bottom: 2px !important;
@@ -53,7 +55,7 @@
       justify-content: space-between;
       align-items: stretch;
       box-sizing: border-box;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
 
     body::before {
@@ -99,7 +101,8 @@
       margin-top: 4px;
     }
     .table-container {
-      flex: 1 1 55%;
+      flex: 1 1 60%;
+      min-width: 0;
       background-color: rgba(90, 15, 27, 0.85);
       border-radius: 12px;
       padding: 20px;
@@ -113,7 +116,8 @@
       background-color: transparent !important;
     }
     .chart-container {
-      flex: 1.5 1 40%;
+      flex: 1.5 1 35%;
+      min-width: 0;
       text-align: center;
       background-color: rgba(255, 255, 255, 0.05);
       border-radius: 12px;
@@ -122,12 +126,12 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      align-items: center;
       min-height: 550px;
     }
     .chart-box {
       width: 100%;
-      height: 520px;
+      height: 100%;
+      min-height: 520px;
       border-radius: 10px;
       border: 2px solid #FFD700;
       box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
@@ -188,6 +192,7 @@
       padding: 0px;
     }
 
+    /* Dòng chữ cố định dưới cùng */
     .fixed-footer {
       position: fixed;
       bottom: 0;
@@ -200,6 +205,17 @@
       font-size: 2em;
       z-index: 9999;
       box-shadow: 0 -2px 8px rgba(0,0,0,0.3);
+    }
+
+    /* Trên màn hình nhỏ mới tự rớt dòng để không bị ép chữ */
+    @media (max-width: 900px) {
+      .main-content {
+        flex-wrap: wrap;
+      }
+      .table-container,
+      .chart-container {
+        flex: 1 1 100%;
+      }
     }
   </style>
 </head>
@@ -225,7 +241,7 @@
           </tr>
         </thead>
         <tbody id="gold-prices">
-          <tr><td colspan="3">Đang tải bảng giá...</td></tr>
+          <!-- Dữ liệu bảng giá sẽ được chèn vào đây -->
         </tbody>
       </table>
     </div>
@@ -237,6 +253,7 @@
 
   <footer>&copy; 2025 DNTN KD Tiệm Vàng Minh Sang</footer>
 
+  <!-- Dòng thông báo cố định dưới cùng -->
   <div class="fixed-footer">
     Bảng giá chỉ áp dụng cho vàng của chúng tôi.
   </div>
@@ -254,10 +271,11 @@
     setInterval(updateDateTime, 1000);
 
     function initTradingView() {
-      if (typeof TradingView !== 'undefined') {
+      const box = document.getElementById('tradingview_gold');
+      if (typeof TradingView !== 'undefined' && box) {
+        box.innerHTML = "";
         new TradingView.widget({
-          "width": "100%",
-          "height": 520,
+          "autosize": true,
           "symbol": "OANDA:XAUUSD",
           "interval": "30",
           "timezone": "Asia/Ho_Chi_Minh",
@@ -273,6 +291,7 @@
     }
     window.addEventListener('load', initTradingView);
 
+    // Hàm parser CSV an toàn
     function parseCSVLine(line) {
       const values = [];
       let current = '';
@@ -330,6 +349,7 @@
     updateGoldPrices();
     setInterval(updateGoldPrices, 300000);
 
+    // Reload trang sau 5 phút
     setTimeout(function() {
       location.reload();
     }, 300000);
