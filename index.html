@@ -12,7 +12,7 @@
       color: #d4af37;
       font-family: 'Segoe UI', sans-serif;
       margin: 0;
-      padding: 0;
+      padding: 0 0 70px 0;
       position: relative;
       overflow-x: hidden;
     }
@@ -30,23 +30,30 @@
       background-color: rgba(120, 30, 45, 0.85);
     }
 
-    /* ÉP NỀN ĐỎ NHUNG CHO Ô (TD) – GHI ĐÈ BOOTSTRAP */
     .custom-table td {
       background-color: rgba(60, 10, 20, 0.85) !important;
       color: #d4af37 !important;
     }
 
-    /* THU HẸP MẠNH KHOẢNG CÁCH THỜI GIAN & NỘI DUNG */
     #datetime {
       margin-top: 2px !important;
       margin-bottom: 2px !important;
       line-height: 1.05;
+      text-align: center;
+      font-size: 3em;
+      color: #d4af37 !important;
     }
 
     .main-content {
       margin-top: 0 !important;
-      padding-top: 0 !important;
-      gap: 12px !important; /* khoảng cách giữa bảng & biểu đồ */
+      padding: 0 20px 20px 20px !important;
+      gap: 12px !important;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: stretch;
+      box-sizing: border-box;
+      flex-wrap: wrap;
     }
 
     body::before {
@@ -77,38 +84,22 @@
     }
     .subtitle {
       text-align: center;
-      color: #ddd;
+      color: #d4af37 !important;
       font-size: 1.05em;
       margin-top: 10px;
       line-height: 1.6;
     }
     .subtitle .tax-code {
       font-weight: 500;
-      color: #e0e0e0;
+      color: #d4af37 !important;
     }
     .subtitle .address {
-      color: #cccccc;
+      color: #d4af37 !important;
       font-style: italic;
       margin-top: 4px;
     }
-    #datetime {
-      text-align: center;
-      font-size: 3em;
-      margin-top: 10px;
-      color: #90caf9;
-    }
-    .main-content {
-      display: flex;
-      flex-direction: row;
-      justify-content: space-between;
-      align-items: stretch;
-      padding: 20px;
-      gap: 20px;
-      box-sizing: border-box;
-      flex-wrap: wrap;
-    }
     .table-container {
-      flex: 1 1 60%;
+      flex: 1 1 55%;
       background-color: rgba(90, 15, 27, 0.85);
       border-radius: 12px;
       padding: 20px;
@@ -122,7 +113,7 @@
       background-color: transparent !important;
     }
     .chart-container {
-      flex: 1.5 1 35%;
+      flex: 1.5 1 40%;
       text-align: center;
       background-color: rgba(255, 255, 255, 0.05);
       border-radius: 12px;
@@ -133,6 +124,15 @@
       justify-content: center;
       align-items: center;
       min-height: 550px;
+    }
+    .chart-box {
+      width: 100%;
+      height: 520px;
+      border-radius: 10px;
+      border: 2px solid #FFD700;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+      overflow: hidden;
+      background-color: #131722;
     }
     table {
       font-size: 1.5em;
@@ -156,7 +156,7 @@
     .table td:nth-child(3) {
       font-size: 2.8em;
       font-weight: bold;
-      color: #fbc02d;
+      color: #fbc02d !important;
     }
     .table tbody tr {
       background-color: rgba(60, 10, 20, 0.75) !important;
@@ -164,24 +164,6 @@
     .table tbody tr:hover {
       background-color: rgba(120, 30, 45, 0.85) !important;
       transition: 0.3s;
-    }
-    #kitcoChart {
-      width: 100%;
-      height: auto;
-      max-height: 520px;
-      object-fit: contain;
-      border-radius: 10px;
-      border: 2px solid #FFD700;
-      box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
-      background-color: #ffffff;
-    }
-    a {
-      color: #90caf9;
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
-      color: #ffffff;
     }
     footer {
       margin-top: 5px;
@@ -206,7 +188,6 @@
       padding: 0px;
     }
 
-    /* Dòng chữ cố định dưới cùng */
     .fixed-footer {
       position: fixed;
       bottom: 0;
@@ -219,14 +200,6 @@
       font-size: 2em;
       z-index: 9999;
       box-shadow: 0 -2px 8px rgba(0,0,0,0.3);
-    }
-
-    /* CHỮ VÀNG KIM CHO THÔNG TIN */
-    .subtitle,
-    .subtitle .tax-code,
-    .subtitle .address,
-    #datetime {
-      color: #d4af37 !important;
     }
   </style>
 </head>
@@ -252,23 +225,23 @@
           </tr>
         </thead>
         <tbody id="gold-prices">
-          <!-- Dữ liệu bảng giá sẽ được chèn vào đây -->
+          <tr><td colspan="3">Đang tải bảng giá...</td></tr>
         </tbody>
       </table>
     </div>
 
-    <div class="chart-container" id="chartContainer">
-      <img id="kitcoChart" referrerpolicy="no-referrer" alt="Biểu đồ giá vàng thế giới">
+    <div class="chart-container">
+      <div class="chart-box" id="tradingview_gold"></div>
     </div>
   </div>
 
   <footer>&copy; 2025 DNTN KD Tiệm Vàng Minh Sang</footer>
 
-  <!-- Dòng thông báo cố định dưới cùng -->
   <div class="fixed-footer">
     Bảng giá chỉ áp dụng cho vàng của chúng tôi.
   </div>
 
+  <script src="https://s3.tradingview.com/tv.js"></script>
   <script>
     function updateDateTime() {
       const now = new Date();
@@ -280,21 +253,86 @@
     updateDateTime();
     setInterval(updateDateTime, 1000);
 
-    let fallbackLoaded = false;
-
-    function loadTradingViewFallback() {
-      if (fallbackLoaded) return;
-      fallbackLoaded = true;
-      const container = document.getElementById('chartContainer');
-      container.innerHTML = `
-        <div style="width: 100%; height: 520px; border-radius: 10px; border: 2px solid #FFD700; overflow: hidden;">
-          <div id="tradingview_gold" style="width: 100%; height: 100%;"></div>
-        </div>
-      `;
-      const script = document.createElement('script');
-      script.src = 'https://s3.tradingview.com/tv.js';
-      script.onload = function () {
+    function initTradingView() {
+      if (typeof TradingView !== 'undefined') {
         new TradingView.widget({
-          "autosize": true,
+          "width": "100%",
+          "height": 520,
           "symbol": "OANDA:XAUUSD",
           "interval": "30",
+          "timezone": "Asia/Ho_Chi_Minh",
+          "theme": "dark",
+          "style": "3",
+          "locale": "vi_VN",
+          "enable_publishing": false,
+          "hide_top_toolbar": true,
+          "save_image": false,
+          "container_id": "tradingview_gold"
+        });
+      }
+    }
+    window.addEventListener('load', initTradingView);
+
+    function parseCSVLine(line) {
+      const values = [];
+      let current = '';
+      let insideQuotes = false;
+
+      for (let i = 0; i < line.length; i++) {
+        const char = line[i];
+
+        if (char === '"' && line[i + 1] === '"') {
+          current += '"';
+          i++;
+        } else if (char === '"') {
+          insideQuotes = !insideQuotes;
+        } else if (char === ',' && !insideQuotes) {
+          values.push(current.trim());
+          current = '';
+        } else {
+          current += char;
+        }
+      }
+      values.push(current.trim());
+      return values;
+    }
+
+    function updateGoldPrices() {
+      const baseUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRoDmMh9geQzip7IJv4Qrj246sWbb--9Sza85EfzDBVaqYzEtwdAtypf8TYqa7ZXQje9r_ceKotiG3O/pub?output=csv";
+      const url = `${baseUrl}&_=${new Date().getTime()}`;
+      fetch(url, { cache: "no-store" })
+        .then(response => {
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          return response.text();
+        })
+        .then(data => {
+          const rows = data.split(/\r?\n/).map(r => r.trim()).filter(r => r.length > 0).slice(1);
+          const tableBody = document.getElementById("gold-prices");
+          tableBody.innerHTML = "";
+          rows.forEach(row => {
+            const columns = parseCSVLine(row);
+            if (columns.length >= 3 && (columns[0] || columns[1] || columns[2])) {
+              const tr = document.createElement("tr");
+              tr.innerHTML = `
+                <td>${columns[0]}</td>
+                <td>${columns[1]}</td>
+                <td>${columns[2]}</td>
+              `;
+              tableBody.appendChild(tr);
+            }
+          });
+        })
+        .catch(error => {
+          console.error("Có lỗi xảy ra khi tải dữ liệu bảng giá:", error);
+        });
+    }
+
+    updateGoldPrices();
+    setInterval(updateGoldPrices, 300000);
+
+    setTimeout(function() {
+      location.reload();
+    }, 300000);
+  </script>
+</body>
+</html>
